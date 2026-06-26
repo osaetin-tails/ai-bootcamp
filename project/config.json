@@ -1,0 +1,51 @@
+{
+  "metadata_requirements": {
+    "global": ["author", "createdAt", "updatedAt", "tags"]
+  },
+  "document_types": {
+    "article": {
+      "description": "A general knowledge base article",
+      "fields": {
+        "title": { "type": "string", "required": true },
+        "summary": { "type": "string", "required": false },
+        "content": { "type": "markdown", "required": true }
+      }
+    },
+    "guide": {
+      "description": "A step-by-step instructional guide",
+      "fields": {
+        "title": { "type": "string", "required": true },
+        "difficulty": { "type": "enum", "options": ["beginner", "intermediate", "advanced"], "required": true },
+        "content": { "type": "markdown", "required": true }
+      }
+    },
+    "tutorial": {
+      "description": "A hands-on tutorial with prerequisites and code focus",
+      "fields": {
+        "title": { "type": "string", "required": true },
+        "technologies": { "type": "array", "required": true },
+        "prerequisites": { "type": "string", "required": false },
+        "content": { "type": "markdown", "required": true }
+      }
+    },
+    "report": {
+      "description": "A formal analytical or status report",
+      "fields": {
+        "title": { "type": "string", "required": true },
+        "executive_summary": { "type": "string", "required": true },
+        "department": { "type": "string", "required": true },
+        "content": { "type": "markdown", "required": true }
+      }
+    },
+    "adr": {
+      "description": "Architecture Decision Record for other managed projects",
+      "fields": {
+        "title": { "type": "string", "required": true },
+        "status": { "type": "enum", "options": ["proposed", "accepted", "rejected", "deprecated"], "required": true },
+        "context": { "type": "markdown", "required": true },
+        "decision": { "type": "markdown", "required": true },
+        "consequences": { "type": "markdown", "required": true }
+      }
+    }
+  }
+}
